@@ -1,0 +1,13 @@
+build/
+TestData/
+Perfil/
+runtime-*/
+*.exe
+*.dll
+*.zip
+*.bak
+*.tmp
+reglajes*.json
+.env*
+.vs/
+*.user
