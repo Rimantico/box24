@@ -1,17 +1,39 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Box 24 · Reglajes</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw 20px;background:#0b1017;color:#f4f6fb;font:15px/1.5 system-ui}header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}strong,h1,h2{margin:0;font-weight:800;letter-spacing:-.04em}strong{font:italic 900 24px Arial}b,em,a{color:#56e6c2}small,footer,summary{color:#abb8cb}small{font:bold 12px monospace;letter-spacing:1px}h1{font-size:clamp(28px,5vw,46px);margin-top:24px}nav{margin:18px 0}button,select{background:#202c3c;border:1px solid #364256;padding:11px 15px;color:inherit;border-radius:8px;font:600 14px system-ui;cursor:pointer}button:hover,select:hover{border-color:#56e6c2}button:disabled{opacity:.45}button.on,#go{background:#56e6c2;color:#09241f;border-color:transparent}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,section{background:#141d29;border:1px solid #263346;border-radius:16px;padding:22px;min-width:0}h2{font-size:21px;margin-bottom:12px}.row{height:78px;border-top:1px solid #2a3545;display:flex;flex-direction:column;justify-content:center}.row select{width:46%;padding:9px 5px}input{width:100%;accent-color:#56e6c2;cursor:pointer;margin:9px 0 0}output{font:bold 18px monospace}em{font:13px monospace}p{color:#bac6d8;margin:6px 0 16px}section{margin:16px 0}#go{font-size:16px}#msg{flex:1;min-width:190px}summary{cursor:pointer}footer{margin-top:30px;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere}select[data-v=o]{color:#56e6c2}select[data-v=g]{color:#99ceff}select[data-v=p],select[data-v=m]{color:#ff998b}option{color:white} @media(max-width:740px){main{grid-template-columns:1fr}article,section{padding:15px}#go{width:100%}.row{height:66px}}
+
+body{padding:20px 24px 40px;background:radial-gradient(ellipse at 90% 0,#102a37,transparent 55%),#090e16;max-width:1180px}
+header{padding-bottom:14px;border-bottom:1px solid #293747}
+h1{font-size:30px;margin:12px 0}article,section{padding:16px 20px;background:#111b28;border-radius:12px}
+.row{height:61px}nav,section{margin:12px 0}button,select,input:not([type=range]){padding:9px 13px;border-radius:7px}
+input:not([type=range]){width:160px;background:#09121c;color:white;border:1px solid #415368;font:600 15px system-ui;margin:0}
+#pct{width:90px}label{font-weight:550}h2{font-size:18px}#cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#cards button{text-align:left;padding:13px 17px;background:#111b28;border-color:#26394b;min-width:0}
+#cards .on{color:white;border-color:var(--tone);background:linear-gradient(115deg,#203345,#111b28)}
+#cards button:first-child{--tone:#56e6c2}#cards button:last-child{--tone:#adabff}
+#cards strong{color:var(--tone);font:700 23px Consolas}
+meter{width:100%;height:6px;appearance:none;margin:8px 0;background:#344355;border:0}
+meter::-webkit-meter-bar{background:#344355;border:none}meter::-webkit-meter-optimum-value{background:var(--tone)}
+#cards span{overflow-wrap:anywhere}#cards small{font-size:11px;letter-spacing:0}
+#profiles{margin:10px 0}#profiles label{display:grid;gap:5px}
+#profiles input{width:100%}.metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#compare{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #273444}th:first-child,td:first-child{text-align:left}
+#log section{margin:8px 0}#log small{letter-spacing:0}#log input{width:80px}
+#saved{font:12px system-ui}#teamName{color:#56e6c2}#profiles[hidden]{display:none}
+@media(max-width:740px){body{padding:14px}#cards{gap:6px}#cards button{padding:10px}#cards strong{font-size:18px}.row{height:66px}#cards small{font-size:10px}article{padding:14px}#profiles label{width:100%}}
 </style>
-<header><strong><b>///</b> BOX 24</strong><small>F1 MANAGER 2024</small></header>
-<h1>Reglajes de entrenamientos</h1>
-<p>Elige circuito y piloto. Copia los valores en el juego o introduce los que ya has probado. Después de la tanda, marca las valoraciones del piloto.</p>
-<nav><select id="track" aria-label="Circuito"></select><div><button id="one">Piloto 1</button> <button id="two">Piloto 2</button></div><small id="round"></small></nav>
+<header><strong><b>///</b> BOX 24 <small>1.1.0</small></strong><span id="teamName"></span><b id="saved"></b><button id="edit">Editar equipo</button></header>
+<section class="line" id="profiles" hidden><label>Escudería<input id="team" maxlength="32"></label><label>Piloto 1<input id="p0" maxlength="24"></label><label>Piloto 2<input id="p1" maxlength="24"></label><button id="apply">Guardar perfiles</button></section>
+<nav><h1>Entrenamientos</h1><select id="track" aria-label="Circuito"></select><small id="round"></small><button id="compareBtn">Comparar pilotos</button></nav>
+<div id="cards"><button id="one"></button><button id="two"></button></div>
+<section id="compare" hidden></section>
+<section class="line"><div class="metrics"><label for="pct">Confianza de la tanda (%)</label><input id="pct" placeholder="0–100" type="number" step="0.1" min="0" max="100"><small>OPCIONAL</small></div><button id="best">Recuperar mejor reglaje</button></section>
 <main><article><h2><b>01</b> · Reglaje de la tanda</h2><div id="setup"></div></article>
 <article><h2><b>02</b> · Opinión del piloto</h2><div id="feedback"></div></article></main>
 <section class="line"><span id="msg" role="status"></span><button id="undo">Deshacer</button><button id="go">Calcular siguiente tanda →</button></section>
-<p>Si la valoración es «Malo», elige la flecha que apunta desde tu marca hacia la zona azul del juego. Si dudas, deja «Sin datos».</p>
+<p>Copia el reglaje en el juego y registra la confianza y las valoraciones al volver a boxes. Si la valoración es «Malo», elige la flecha que apunta desde tu marca hacia la zona azul del juego. Si dudas, deja «Sin datos».</p>
 <div class="line"><h2>Historial del piloto</h2><button id="reset">Reiniciar piloto</button></div><div id="log"></div>
-<footer>Herramienta independiente · Estimaciones sin conexión · <b id="saved">Guardado local</b> <button id="folder">Abrir carpeta de datos</button></footer>
+<footer>Herramienta independiente · Estimaciones sin conexión · <button id="updates">Buscar actualizaciones</button><span id="updateInfo"></span> <button id="folder">Abrir carpeta de datos</button></footer>
 <details><summary>Créditos, código y licencia</summary>Motor y reglajes de <a href="https://github.com/alexxmsh/f1msetup">alexxmsh / f1msetup</a>. Versión modificada el 18/12/2026 con interfaz española, comparación e historial. Código fuente incluido en este HTML. GPL v3, sin garantía.<pre>                    GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
@@ -694,7 +716,7 @@ document.getElementById('folder').onclick=()=>disk.Folder()
 function save(){
 data.track=$('track').value
 data.pilot=pilot
-data[data.track+'-'+pilot]={x:s.x,f:s.f,rows:s.rows}
+data[data.track+'-'+pilot]={x:s.x,f:s.f,rows:s.rows,pct:s.pct}
 try{disk.Save(JSON.stringify(data));$('saved').textContent='✓ Guardado en este equipo'}
 catch(e){$('saved').textContent='Error al guardar. Comprueba el espacio disponible.'}
 }
@@ -1806,7 +1828,7 @@ $('f'+k).onchange=()=>{s.f[i]=$('f'+k).value;show()}
 let pilot=0,s,states={}
 function start(restore=false){
 s=new DriverSession('','')
-s.rows=[]
+s.rows=[];s.pct=null
 s.reset(DEFAULT_PRESETS[$('track').value])
 const d=restore&&data[$('track').value+'-'+pilot]
 if(d){
@@ -1815,14 +1837,44 @@ s.x=r.x.slice();s.f=r.f.slice();s.calculate()
 if(s.history.length!==s.rows.length+1)throw Error('Historial incompatible')
 s.rows.push(r)
 }
-s.x=d.x;s.f=d.f
+s.x=d.x;s.f=d.f;s.pct=d.pct??null
 }
 states[pilot]=s
 show()
 }
 function switchTo(i){pilot=i;s=states[i];if(s)show();else start(true)}
 function fmt(k,n){return SLIDER_LABELS[k][n]+('AB'.includes(k)?'°':'')}
-function show(){save()
+
+const profiles=data.profiles??={team:'Mi escudería',p0:'Piloto 1',p1:'Piloto 2'}
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const percent=n=>n==null?'—':n.toLocaleString('es-ES')+' %'
+const rowsFor=i=>data[$('track').value+'-'+i]?.rows??[]
+const bestOf=rows=>rows.reduce((a,r)=>r.pct!=null&&(!a||r.pct>a.pct)?r:a,null)
+$('edit').onclick=()=>{for(const k of Object.keys(profiles))$(k).value=profiles[k];$('profiles').hidden=!$('profiles').hidden}
+$('apply').onclick=()=>{for(const k of Object.keys(profiles))profiles[k]=$(k).value.trim()||profiles[k];$('profiles').hidden=true;show()}
+$('pct').oninput=()=>{if($('pct').validity.valid){s.pct=$('pct').value===''?null:+$('pct').value;save()}}
+$('compareBtn').onclick=()=>{$('compare').hidden=!$('compare').hidden;$('compareBtn').textContent=$('compare').hidden?'Comparar pilotos':'Cerrar comparativa'}
+$('best').onclick=()=>{
+ const r=bestOf(s.rows);if(!r)return
+ if((s.pct!=null||s.f.some(v=>v!=='u'))&&!confirm('¿Sustituir la tanda en curso por el mejor reglaje guardado?'))return
+ s.x=r.x.slice();s.f=keys.map(()=>'u');s.pct=null;show()
+ $('msg').textContent='Reglaje recuperado · Tanda '+(s.rows.indexOf(r)+1)+' · '+percent(r.pct)
+}
+$('updates').onclick=()=>disk.Check()
+function dashboard(){
+ $('teamName').textContent=profiles.team;$('pct').value=s.pct??''
+ const bests=[0,1].map(i=>bestOf(rowsFor(i)))
+ for(const i of [0,1]){
+ const btn=$(i?'two':'one'),rs=rowsFor(i),b=bests[i]
+ btn.innerHTML='<div class="line"><span>'+esc(profiles['p'+i])+'</span><strong>'+percent(b?.pct)+'</strong></div><meter min="0" max="100" value="'+(b?.pct??0)+'"></meter><div class="line"><small>ÚLTIMA · '+percent(rs.at(-1)?.pct)+'</small><small>'+(b?'MEJOR · TANDA '+(rs.indexOf(b)+1):'SIN CONFIANZA REGISTRADA')+'</small></div>'
+ btn.setAttribute('aria-pressed',i===pilot)
+ }
+ $('best').disabled=!bests[pilot]
+ $('best').textContent=bests[pilot]?'Recuperar mejor · '+percent(bests[pilot].pct):'Sin mejor reglaje'
+ const trs=['Mejor confianza','Tandas',...names].map((n,j)=>'<tr><td>'+n+'</td>'+bests.map((b,i)=>'<td>'+(j===0?percent(b?.pct):j===1?rowsFor(i).length:b?fmt(keys[j-2],b.x[j-2]):'—')+'</td>').join('')+'</tr>')
+ $('compare').innerHTML='<table><tr><th>Mejores reglajes</th><th>'+esc(profiles.p0)+'</th><th>'+esc(profiles.p1)+'</th></tr>'+trs.join('')+'</table>'
+}
+function show(){save();dashboard()
 $('one').className=pilot?'':'on';$('two').className=pilot?'on':''
 $('round').textContent='TANDA '+(s.rows.length+1)
 const last=s.rows.at(-1)
@@ -1833,16 +1885,19 @@ $('diff'+k).textContent=last&&last.x[i]!=s.x[i]?fmt(k,last.x[i])+' →':''
 })
 $('msg').textContent=s.note||(!last?'Punto de partida del circuito':last.f.every(v=>v==='o')?'Todo óptimo. Conserva este reglaje.':'Reglajes compatibles según el modelo · '+s.validCount.toLocaleString('es-ES'))
 $('undo').disabled=!last
-$('log').innerHTML=s.rows.map((r,j)=>'<section><b>Tanda '+(j+1)+'</b>　'+r.x.map((n,i)=>fmt(keys[i],n)).join('　 /　 ')+'<br><small>'+r.f.map((v,i)=>axes[i]+' · '+grades[v]).join('　')+'</small></section>').reverse().join('')||'<p>Aquí aparecerán los valores probados.</p>'
+$('log').innerHTML=s.rows.map((r,j)=>'<section><div class="line"><b>Tanda '+(j+1)+'</b><label>Confianza (%) <input type="number" min="0" max="100" step="0.1" data-row="'+j+'" value="'+(r.pct??'')+'"></label></div>'+r.x.map((n,i)=>fmt(keys[i],n)).join('　 /　 ')+'<br><small>'+r.f.map((v,i)=>axes[i]+' · '+grades[v]).join('　')+'</small></section>').reverse().join('')||'<p>Aquí aparecerán los valores probados.</p>'
 }
+$('log').onchange=e=>{const el=e.target;if(!el.reportValidity())return;s.rows[+el.dataset.row].pct=el.value===''?null:+el.value;save();dashboard()}
 $('go').onclick=()=>{
-let r={x:s.x.slice(),f:s.f.slice(),bad:s.sawBadFeedback}
+if(!$('pct').reportValidity())return
+
+let r={pct:s.pct,x:s.x.slice(),f:s.f.slice(),bad:s.sawBadFeedback}
 s.calculate()
-if(s.history.length>s.rows.length)s.rows.push(r)
+if(s.history.length>s.rows.length){s.rows.push(r);s.pct=null}
 else s.sawBadFeedback=r.bad
 show()
 }
-$('undo').onclick=()=>{let r=s.rows.pop();s.undo();s.x=r.x;s.f=r.f;s.sawBadFeedback=r.bad;s.note='';show()}
+$('undo').onclick=()=>{let r=s.rows.pop();s.undo();s.pct=r.pct??null;s.x=r.x;s.f=r.f;s.sawBadFeedback=r.bad;s.note='';show()}
 $('reset').onclick=()=>{if(confirm('¿Borrar las tandas de este piloto y recuperar el reglaje inicial?'))start()}
 $('one').onclick=()=>switchTo(0);$('two').onclick=()=>switchTo(1)
 $('track').onchange=()=>{states={};start(true)}
